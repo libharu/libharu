@@ -374,8 +374,8 @@ Page_OnFree  (HPDF_Dict  obj)
     HPDF_PTRACE((" HPDF_Page_OnFree\n"));
 
     if (attr) {
-        if (attr->gstate)
-            HPDF_GState_Free (obj->mmgr, attr->gstate);
+        while (attr->gstate)
+            attr->gstate = HPDF_GState_Free (obj->mmgr, attr->gstate);
 
         HPDF_FreeMem (obj->mmgr, attr);
     }
