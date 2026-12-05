@@ -2218,6 +2218,9 @@ HPDF_Page_Arc  (HPDF_Page    page,
     if (ret != HPDF_OK)
         return ret;
 
+    if (!(fabs(ang1) <= 1000000 && fabs(ang2) <= 1000000))
+        return HPDF_RaiseError (page->error, HPDF_PAGE_OUT_OF_RANGE, 0);
+
     while (ang1 < 0 || ang2 < 0) {
         ang1 = ang1 + 360;
         ang2 = ang2 + 360;
