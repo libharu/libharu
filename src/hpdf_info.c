@@ -108,13 +108,14 @@ HPDF_Info_SetInfoDateAttr (HPDF_Dict      info,
     HPDF_MemSet (tmp, 0, HPDF_DATE_TIME_STR_LEN + 1);
     if (value.month < 1 || 12 < value.month ||
         value.day < 1 ||
-        23 < value.hour ||
-        59 < value.minutes ||
-        59 < value.seconds ||
+        value.hour < 0 || 23 < value.hour ||
+        value.minutes < 0 || 59 < value.minutes ||
+        value.seconds < 0 || 59 < value.seconds ||
         (value.ind != '+' && value.ind != '-' && value.ind != 'Z' &&
                 value.ind != ' ') ||
-        23 < value.off_hour ||
-        59 < value.off_minutes) {
+        (value.ind != ' ' &&
+            (value.off_hour < 0 || 23 < value.off_hour ||
+             value.off_minutes < 0 || 59 < value.off_minutes))) {
         return HPDF_SetError (info->error, HPDF_INVALID_DATE_TIME, 0);
     }
 
