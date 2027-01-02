@@ -772,8 +772,10 @@ HPDF_Image_LoadRaw1BitImageFromMem  (HPDF_Doc           pdf,
     image = HPDF_Image_Load1BitImageFromMem(pdf->mmgr, buf, pdf->xref, width,
                 height, line_width, top_is_first);
 
-    if (!image)
+    if (!image) {
         HPDF_CheckError (&pdf->error);
+        return NULL;
+    }
 
     if (pdf->compression_mode & HPDF_COMP_IMAGE)
 	{
